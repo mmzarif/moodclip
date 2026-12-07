@@ -52,13 +52,36 @@ Import `stl/ALL_moodclip_plate.stl`, or the three parts individually. Details in
 
 | Input | Action |
 |---|---|
-| **D2** tap | Toggle mood within the current theme (A ↔ B) |
-| **D1** tap | Next theme |
-| **D0** tap | Toggle auto-cycle (mood flips every 30 s) |
+| **D2** tap | Toggle mood within the current theme (A ↔ B), or next photo on the photo theme |
+| **D1** tap | Next theme (the uploaded photos, if any, come after the last theme) |
+| **D0** tap | Toggle auto-cycle (mood flips, or photo changes, every 30 s) |
 | **D0** hold 1.5 s | Deep sleep — tap **D2** to wake |
 | **D1 + D2** together | Cycle brightness (5 levels) |
 
 Theme, mood, brightness and auto-cycle all persist across power cycles and sleep.
+
+## Photo upload
+
+Open **[mmzarif.github.io/moodclip](https://mmzarif.github.io/moodclip/)** and pick
+up to 10 photos at once. Each is cropped automatically toward its most detailed,
+skin-toned area (usually the people in it); tap any of them to drag the box to the
+part you want. The page shows how
+much of the photo will be visible, with a pixel-accurate preview. Then click
+**Connect to clip** and type the 4-digit code the clip shows. The page lists the
+photos already on the clip, with thumbnails, and you can add yours (about 9 seconds),
+show any of them on screen, or delete them.
+
+- The upload uses **Web Bluetooth**, so you need Chrome or Edge on a Mac, Windows,
+  Android or ChromeOS device. On iPhone/iPad use the **Bluefy** browser; Safari and
+  iOS Chrome can't do it.
+- The code stops anyone else nearby from putting a photo on your clip.
+- The clip keeps up to **10 photos**. When it's full, the page lets you delete one
+  or replace one with the new photo.
+- Photos are CRC-checked, saved to flash, and survive reboots and deep sleep. They're
+  the last stop in the **D1** theme cycle; **D2** steps through them, and auto-cycle
+  turns them into a slideshow.
+- No extra libraries are needed: Bluetooth (`BLE`) and storage (`FFat`) ship with
+  the ESP32 core.
 
 ## Themes
 
